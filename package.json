@@ -1,0 +1,28 @@
+{
+  "name": "n8n-clone",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"pnpm --filter primary-backend dev\" \"pnpm --filter processor dev\" \"pnpm --filter worker dev\" \"pnpm --filter hooks dev\" \"pnpm --filter web dev\"",
+    "dev:backend": "pnpm --filter primary-backend dev",
+    "dev:processor": "pnpm --filter processor dev",
+    "dev:worker": "pnpm --filter worker dev",
+    "dev:hooks": "pnpm --filter hooks dev",
+    "dev:web": "pnpm --filter web dev",
+    "build": "turbo run build",
+    "clean": "turbo run clean && rm -rf node_modules"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "turbo": "^1.13.0",
+    "typescript": "^5.3.3"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=8.0.0"
+  }
+}
