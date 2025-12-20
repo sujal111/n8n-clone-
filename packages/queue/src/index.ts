@@ -5,6 +5,7 @@ import { EventEmitter } from 'events';
 class InMemoryQueue extends EventEmitter {
   private jobs: Map<string, JobPayload> = new Map();
 
+  
   async addJob(job: JobPayload): Promise<void> {
     const jobId = `${job.executionId}-${job.nodeId}`;
     this.jobs.set(jobId, job);
